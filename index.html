@@ -51,6 +51,106 @@ button:hover{background:#ffffff20}
 @keyframes floatPhoto{to{transform:scale(1.06) translateY(-9px)}}
 .active .visual.pan img{animation:pan 8s ease-in-out infinite alternate}
 @keyframes pan{to{transform:scale(1.12) translateX(2.5%)}}
+
+/* Animated robot illustration and component callouts */
+.robot-stage{background:linear-gradient(160deg,#1b3550,#0a1726 72%);isolation:isolate}
+.room-window{position:absolute;left:8%;top:9%;width:35%;height:34%;border:5px solid #6b8da9;border-radius:12px;background:linear-gradient(145deg,#9dd8e9,#315c82 60%,#203a55);box-shadow:0 0 45px #5de1e633}
+.room-window:after{content:"";position:absolute;left:49%;top:0;bottom:0;width:4px;background:#a9c7d9}
+.robot-floor{position:absolute;left:-10%;right:-10%;bottom:8%;height:23%;background:linear-gradient(#29445c,#111d2b);transform:perspective(220px) rotateX(18deg);border-top:2px solid #6f9bb5}
+.homebot{position:absolute;left:48%;bottom:19%;width:180px;height:340px;transform:translateX(-50%);animation:botDrive 5s ease-in-out infinite alternate;z-index:2}
+.bot-head{position:absolute;top:20px;left:49px;width:82px;height:66px;border-radius:27px 27px 22px 22px;background:linear-gradient(145deg,#f5fbff,#8ca9bd);box-shadow:inset -8px -7px 14px #49637c}
+.antenna{position:absolute;top:3px;left:88px;width:5px;height:23px;background:#9fb8c8}.antenna:after{content:"";position:absolute;top:-7px;left:-4px;width:13px;height:13px;border-radius:50%;background:#61e8ed;box-shadow:0 0 15px #61e8ed}
+.eye{position:absolute;top:25px;width:12px;height:12px;border-radius:50%;background:#08243a;box-shadow:0 0 10px #5de1e6}.e1{left:19px}.e2{right:19px}.mouth{position:absolute;bottom:12px;left:32px;width:18px;height:4px;border-radius:9px;background:#47748b}
+.neck{position:absolute;top:84px;left:82px;width:17px;height:20px;background:#7797aa}
+.bot-body{position:absolute;top:100px;left:39px;width:102px;height:130px;border-radius:30px 30px 22px 22px;background:linear-gradient(130deg,#f5fbff,#7d9db3 70%,#45637b);box-shadow:inset -10px -8px 18px #29445a}
+.chest-light{position:absolute;top:20px;left:42px;width:18px;height:18px;border-radius:50%;background:#59e8e7;box-shadow:0 0 18px #59e8e7}
+.chest-screen{position:absolute;top:52px;left:28px;width:47px;height:34px;border-radius:7px;background:#102d45;color:#9cf7f4;font-size:9px;text-align:center;padding-top:5px;line-height:1.1}
+.arm{position:absolute;top:112px;width:28px;height:105px;transform-origin:top center}.arm.left{left:22px;transform:rotate(20deg);animation:leftArm 3s ease-in-out infinite}.arm.right{right:19px;transform:rotate(-35deg);animation:pickArm 3s ease-in-out infinite}
+.upper,.fore{position:absolute;left:7px;width:15px;border-radius:12px;background:linear-gradient(90deg,#d9e8ef,#66849b)}.upper{height:48px}.fore{top:43px;height:42px;transform:rotate(-8deg)}.hand{position:absolute;top:80px;left:2px;width:26px;height:19px;border-radius:7px;background:#9bb8c8}
+.base{position:absolute;bottom:0;left:25px;width:130px;height:43px;border-radius:22px 22px 13px 13px;background:linear-gradient(#d7e5ed,#607e94);box-shadow:0 9px 18px #0008}
+.wheel{position:absolute;bottom:7px;width:29px;height:29px;border:6px solid #172b3b;background:#8eb4c5;border-radius:50%;animation:wheelSpin 1s linear infinite}.w1{left:22px}.w2{right:22px}
+.sensor-beam{position:absolute;top:50px;left:88px;width:170px;height:110px;border:1px solid #65e8f4;border-left:0;border-bottom:0;transform:skewY(-25deg);opacity:.55;animation:beamPulse 1.8s infinite}
+.task-object{position:absolute;bottom:24%;left:75%;width:42px;height:42px;border-radius:8px;background:linear-gradient(135deg,#ffc56e,#d77a32);box-shadow:0 9px 20px #0008;animation:objectMove 3s ease-in-out infinite}
+.task-label{position:absolute;bottom:15%;left:65%;color:#ffe0b4;font-size:12px;animation:labelBlink 2s infinite}
+@keyframes botDrive{0%{translate:-20px 0}50%{translate:18px -3px}100%{translate:-5px 0}}
+@keyframes wheelSpin{to{transform:rotate(360deg)}}
+@keyframes leftArm{0%,100%{transform:rotate(20deg)}50%{transform:rotate(42deg)}}
+@keyframes pickArm{0%,35%{transform:rotate(-35deg)}65%,100%{transform:rotate(-82deg)}}
+@keyframes objectMove{0%,40%{transform:translate(0,0)}70%,100%{transform:translate(-85px,-55px)}}
+@keyframes beamPulse{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes labelBlink{50%{opacity:.35}}
+.component-stage{background:radial-gradient(circle at 50% 42%,#254763,#0b1727 72%)}
+.component-robot{position:absolute;inset:5% 10% 12%;width:80%;height:80%;margin:auto}
+.c-head{position:absolute;top:13%;left:43%;width:17%;height:18%;border-radius:25px;background:linear-gradient(140deg,#f3f8fc,#7897ad);box-shadow:inset -7px -6px 12px #29445a;animation:headNod 3s ease-in-out infinite}
+.c-head span{position:absolute;top:38%;width:9px;height:9px;border-radius:50%;background:#09253a;box-shadow:0 0 9px #60e7e8}.c-head span:first-child{left:24%}.c-head span:last-child{right:24%}
+.c-antenna{position:absolute;top:7%;left:51%;height:8%;width:3px;background:#91b3c7}.c-antenna:after{content:"";position:absolute;top:-7px;left:-4px;width:11px;height:11px;border-radius:50%;background:#5de1e6;box-shadow:0 0 12px #5de1e6}
+.c-neck{position:absolute;top:30%;left:49%;height:7%;width:8%;background:#8daabc}
+.c-torso{position:absolute;top:35%;left:36%;width:32%;height:37%;border-radius:30px;background:linear-gradient(130deg,#f1f7fa,#6f8da3);box-shadow:inset -9px -8px 15px #263e55}
+.c-torso i{position:absolute;top:23%;left:42%;width:18px;height:18px;border-radius:50%;background:#5de1e6;box-shadow:0 0 16px #5de1e6}
+.c-arm{position:absolute;top:40%;width:12%;height:30%;border-radius:20px;background:linear-gradient(90deg,#dce8ee,#6c8ba1);transform-origin:top center}
+.ca1{left:29%;transform:rotate(25deg);animation:leftArm 3s infinite}.ca2{right:29%;transform:rotate(-30deg);animation:pickArm 3s infinite}
+.c-arm i{position:absolute;bottom:-12%;left:20%;width:60%;height:20%;border-radius:8px;background:#9bb9c8}
+.c-base{position:absolute;top:70%;left:31%;width:38%;height:13%;border-radius:24px;background:linear-gradient(#d8e6ee,#607f95)}
+.c-base b{position:absolute;top:20%;width:15%;height:60%;border-radius:50%;background:#152a3a}.c-base b:first-child{left:12%}.c-base b:last-child{right:12%}
+.c-wheel{position:absolute;top:74%;width:12%;aspect-ratio:1;border:7px solid #152b3c;border-radius:50%;background:#9db8c8;animation:wheelSpin 2s linear infinite}.cw1{left:28%}.cw2{right:28%}
+.part-tag{position:absolute;z-index:3;font-size:clamp(10px,1vw,13px);padding:6px 9px;border-radius:9px;background:#10283dcc;border:1px solid #64e4e588;color:#c9fbfa;white-space:nowrap}
+.tag-sensor{top:5%;right:2%}.tag-brain{top:35%;right:1%}.tag-arm{top:53%;left:1%}.tag-battery{bottom:5%;right:3%}.tag-motor{bottom:5%;left:2%}
+@keyframes headNod{50%{transform:rotate(5deg)}}
+
+
+/* Full articulated humanoid: real joint sequence and coordinated pick-up motion */
+.homebot{width:240px;height:420px;left:48%;bottom:11%;transform:translateX(-50%);animation:none}
+.lower-body{position:absolute;inset:0;transform-origin:50% 54%;animation:kneeBend 5.6s ease-in-out infinite}
+.pelvis{position:absolute;top:51%;left:37%;width:26%;height:12%;border-radius:18px;background:linear-gradient(130deg,#dce8ef,#607f96);z-index:2}
+.leg{position:absolute;top:60%;width:25%;height:37%;transform-origin:50% 0}
+.leg-left{left:32%;animation:legCrouchL 5.6s ease-in-out infinite}
+.leg-right{right:32%;animation:legCrouchR 5.6s ease-in-out infinite}
+.thigh{position:absolute;left:24%;top:0;width:52%;height:43%;border-radius:15px;background:linear-gradient(90deg,#dce8ef,#7896ab)}
+.knee{position:absolute;top:39%;left:22%;width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dcebf2,#45647c);border:4px solid #9db6c6}
+.shin{position:absolute;top:48%;left:29%;width:42%;height:38%;border-radius:13px;background:linear-gradient(90deg,#dce8ef,#69869d)}
+.foot{position:absolute;bottom:0;left:4%;width:95%;height:14%;border-radius:14px 18px 8px 8px;background:linear-gradient(#c8dce6,#526f86)}
+.upper-body{position:absolute;inset:0;transform-origin:50% 57%;animation:waistBend 5.6s cubic-bezier(.45,0,.25,1) infinite;z-index:4}
+.bot-head{top:5%;left:36%;width:28%;height:15%;border-radius:27px 27px 20px 20px}
+.antenna{top:0;left:49%}
+.neck{top:19%;left:47%;width:7%;height:5%}
+.bot-body{top:23%;left:29%;width:42%;height:30%;border-radius:27px 27px 18px 18px}
+.battery-pack{position:absolute;right:8%;bottom:12%;width:18%;height:29%;border-radius:5px;background:linear-gradient(90deg,#28445a,#7593a8);border:1px solid #b5cbd6}
+.camera-lens{position:absolute;left:45%;top:17%;width:10px;height:10px;border-radius:50%;background:#48f2ef;box-shadow:0 0 15px #48f2ef}
+.arm{top:25%;width:20%;height:35%;transform-origin:50% 12%}
+.arm.left{left:12%;transform:rotate(14deg);animation:reachLeft 5.6s ease-in-out infinite}
+.arm.right{right:12%;transform:rotate(-14deg);animation:reachRight 5.6s ease-in-out infinite}
+.shoulder{position:absolute;top:0;left:19%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eff8fb,#54758b);border:3px solid #b4cbd7}
+.upper{top:18%;left:31%;width:38%;height:35%;border-radius:12px}
+.elbow{position:absolute;top:48%;left:27%;width:48%;aspect-ratio:1;border-radius:50%;background:#718da1;border:3px solid #c1d5df}
+.fore{top:60%;left:32%;width:36%;height:30%;border-radius:10px}
+.wrist{position:absolute;top:86%;left:35%;width:30%;height:10%;border-radius:6px;background:#a9c2cf}
+.hand{position:absolute;top:92%;left:18%;width:66%;height:14%;border-radius:8px;background:#c7d9e2}
+.hand i,.hand b{position:absolute;top:55%;width:40%;height:35%;border-radius:5px;background:#526f86}
+.hand i{left:0;transform:rotate(18deg)}.hand b{right:0;transform:rotate(-18deg)}
+.task-object{bottom:22%;left:76%;width:38px;height:38px;border-radius:7px;animation:objectPickup 5.6s ease-in-out infinite;z-index:3}
+.task-label{bottom:12%;left:61%;font-size:11px}
+.sensor-beam{top:9%;left:50%;width:220px;height:135px}
+@keyframes waistBend{
+  0%,17%{transform:rotate(0deg) translateY(0)}
+  33%,58%{transform:rotate(38deg) translateY(12px)}
+  74%,100%{transform:rotate(0deg) translateY(0)}
+}
+@keyframes kneeBend{
+  0%,17%{transform:translateY(0) scaleY(1)}
+  33%,58%{transform:translateY(18px) scaleY(.91)}
+  74%,100%{transform:translateY(0) scaleY(1)}
+}
+@keyframes legCrouchL{0%,17%,74%,100%{transform:rotate(0)}33%,58%{transform:rotate(18deg)}}
+@keyframes legCrouchR{0%,17%,74%,100%{transform:rotate(0)}33%,58%{transform:rotate(-18deg)}}
+@keyframes reachLeft{0%,17%,74%,100%{transform:rotate(14deg)}33%,58%{transform:rotate(48deg)}}
+@keyframes reachRight{0%,17%{transform:rotate(-14deg)}33%,58%{transform:rotate(-78deg)}74%,100%{transform:rotate(-14deg)}}
+@keyframes objectPickup{
+  0%,25%{transform:translate(0,0) scale(1)}
+  38%,58%{transform:translate(-103px,-75px) scale(.9)}
+  76%,100%{transform:translate(-103px,-75px) scale(.9)}
+}
+@media(max-width:760px){.homebot{transform:translateX(-50%) scale(.78);transform-origin:bottom center;left:48%;bottom:8%}.part-tag{font-size:9px;padding:4px 6px}}
+
 @media(max-width:760px){.slide{grid-template-columns:1fr;grid-template-rows:auto minmax(180px,34vh);padding:8vh 7vw 11vh;gap:2vh;align-content:center}.visual{height:34vh;min-height:180px}.copy{max-width:none}h1{font-size:clamp(32px,9vw,54px)}h2{font-size:clamp(27px,7vw,40px)}.lead{font-size:16px;line-height:1.7}ul{font-size:14px;line-height:1.65;margin-top:8px}.controls{bottom:2vh}.footer{bottom:12px}.counter{top:12px}.source{margin-top:8px}}
 </style>
 </head>
@@ -63,22 +163,45 @@ button:hover{background:#ffffff20}
   <div class="eyebrow">ارائه دانشگاهی • فناوری و زندگی روزمره</div>
   <h1>ربات خانگی<br><span style="color:var(--cyan)">هوشمند</span></h1>
   <p class="lead">وقتی فناوری از کارخانه‌ها بیرون می‌آید و وارد خانه می‌شود؛ ربات‌ها چطور می‌توانند بخشی از زندگی روزانه ما باشند؟</p>
+  <p style="color:#a9b8cb;font-size:14px;line-height:1.8">ربات خانگی هوشمند دستگاهی است که با حسگر، پردازنده و عملگرها محیط را می‌شناسد و برای انجام کار تصمیم می‌گیرد.</p>
   <div class="pill"><i class="dot"></i> ارائه‌دهندگان: آقای توحیدی و احسان نامی</div>
  </div>
- <div class="visual pulse"><img src="https://owebsite-cdn.ubtrobot.com/en/uploadfiles/products/Walker2/Walker-back3mo.jpg" alt="ربات انسان‌نمای خانگی در آشپزخانه"><div class="caption">ربات‌های خدماتی؛ از انجام کارهای ساده تا کمک در محیط خانه</div></div>
+ <div class="visual pulse robot-stage">
+ <div class="room-window"></div><div class="robot-floor"></div>
+ <div class="homebot" aria-label="ربات انسان‌نمای خانگی در حال خم شدن و برداشتن وسیله">
+  <div class="lower-body">
+   <div class="pelvis"></div>
+   <div class="leg leg-left"><div class="thigh"></div><div class="knee"></div><div class="shin"></div><div class="foot"></div></div>
+   <div class="leg leg-right"><div class="thigh"></div><div class="knee"></div><div class="shin"></div><div class="foot"></div></div>
+  </div>
+  <div class="upper-body">
+   <div class="antenna"></div><div class="bot-head"><div class="eye e1"></div><div class="eye e2"></div><div class="mouth"></div><div class="camera-lens"></div></div>
+   <div class="neck"></div><div class="bot-body"><div class="chest-light"></div><div class="chest-screen">HOME<br>AI</div><div class="battery-pack"></div></div>
+   <div class="arm left"><div class="shoulder"></div><div class="upper"></div><div class="elbow"></div><div class="fore"></div><div class="wrist"></div><div class="hand"><i></i><b></b></div></div>
+   <div class="arm right"><div class="shoulder"></div><div class="upper"></div><div class="elbow"></div><div class="fore"></div><div class="wrist"></div><div class="hand"><i></i><b></b></div></div>
+  </div>
+  <div class="sensor-beam"></div>
+ </div>
+ <div class="task-object"></div><div class="task-label">اسکن، خم شدن، گرفتن و بلند کردن وسیله</div>
+ <div class="caption">ربات انسان‌نمای نمایشی؛ خم شدن از کمر و زانو، گرفتن جسم با گیره و بلند شدن</div>
+</div>
  <div class="footer"><span>ربات خانگی هوشمند</span><span>مقدمه</span></div>
 </section>
 
 <section class="slide">
  <div class="copy">
-  <div class="split">بخش اول • آقای توحیدی</div><div class="eyebrow">۰۱ / تعریف و مفهوم</div>
-  <h2>ربات خانگی هوشمند چیست؟</h2>
-  <p class="lead">یک دستگاه مکانیکی و الکترونیکی است که با کمک حسگرها، نرم‌افزار و هوش مصنوعی، بعضی کارهای خانه را انجام می‌دهد.</p>
-  <ul><li>محیط اطراف را بررسی می‌کند</li><li>اطلاعات را پردازش می‌کند</li><li>بر اساس هدف، تصمیم می‌گیرد و عمل می‌کند</li></ul>
-  <div class="source">منبع: <a href="https://www.mdpi.com/2079-9292/10/21/2658" target="_blank">مرور نظام‌مند ربات‌های خدماتی</a></div>
+  <div class="eyebrow">نقشه راه ارائه</div>
+  <h2>فهرست مطالب</h2>
+  <p class="lead">ارائه در دو بخش تخصصی و کاربردی تنظیم شده است.</p>
+  <ul>
+   <li><b>بخش اول | آقای توحیدی:</b> تعریف، تاریخچه، اجزای ربات، حسگرها، هوش مصنوعی، مسیریابی و خانه هوشمند</li>
+   <li><b>بخش دوم | احسان نامی:</b> کاربردهای روزمره، نظافت، آشپزخانه، مراقبت، امنیت، مزایا و آینده</li>
+   <li><b>پایان:</b> نتیجه‌گیری و جمع‌بندی مشترک</li>
+  </ul>
+  <div class="pill"><i class="dot"></i> ۱۵ اسلاید • دو ارائه‌دهنده</div>
  </div>
- <div class="visual float"><img src="https://www.knowinai.com/assets/images/figma/home-new/section-video-home-robot.png" alt="ربات خانگی"><div class="caption">نمونه‌ای از ربات انسان‌نمای طراحی‌شده برای محیط خانه</div></div>
- <div class="footer"><span>آقای توحیدی</span><span>تعریف</span></div>
+ <div class="visual scan"><img src="https://www.hsmuniversity.org/assets/images/robot-anatomy-mobile-manipulator.png" onerror="this.src='https://www.knowinai.com/assets/images/figma/home-new/section-video-home-robot.png'" alt="نمای کلی ربات و اجزای آن"><div class="caption">از شناخت اجزا تا کاربردهای واقعی در خانه</div></div>
+ <div class="footer"><span>فهرست مطالب</span><span>راهنمای ارائه</span></div>
 </section>
 
 <section class="slide">
@@ -99,7 +222,16 @@ button:hover{background:#ffffff20}
   <p class="lead">برای تبدیل اطلاعات به حرکت، چند بخش باید با هم کار کنند:</p>
   <ul><li><b>بدنه و شاسی:</b> ساختار فیزیکی ربات</li><li><b>پردازنده:</b> تحلیل اطلاعات و اجرای برنامه</li><li><b>موتورها و عملگرها:</b> ایجاد حرکت و انجام کار</li><li><b>باتری:</b> تأمین انرژی</li><li><b>حسگرها:</b> دریافت اطلاعات از محیط</li></ul>
  </div>
- <div class="visual scan"><img src="https://www.roboterwelt.de/_contello/i/16877a0f-2d5e-4b60-907b-8faf34b47506.jpg" alt="بازوی رباتیک و حسگر لیدار"><div class="caption">حسگرها و عملگرها، ارتباط ربات با دنیای واقعی را ممکن می‌کنند</div></div>
+ <div class="visual component-stage">
+ <div class="component-robot">
+  <div class="part-tag tag-sensor">سر: دوربین و حسگرها</div><div class="part-tag tag-brain">سینه: پردازنده اصلی</div><div class="part-tag tag-arm">شانه، آرنج و مچ: موتور مفصلی</div><div class="part-tag tag-battery">تنه: باتری و مدیریت انرژی</div><div class="part-tag tag-motor">دست: گیره و حسگر لمس</div>
+  <div class="c-antenna"></div><div class="c-head"><span></span><span></span></div><div class="c-neck"></div><div class="c-torso"><i></i></div>
+  <div class="c-arm ca1"><i></i></div><div class="c-arm ca2"><i></i></div><div class="c-base"><b></b><b></b></div>
+  <div class="c-wheel cw1"></div><div class="c-wheel cw2"></div>
+ </div>
+ <div class="caption">نمای شماتیک آموزشی از اجزای اصلی؛ بر پایه دسته‌بندی منابع آموزشی رباتیک</div>
+ <div class="source" style="position:absolute;bottom:58px;right:22px;z-index:4"><a href="https://www.ti.com/lit/ml/sprpen1/sprpen1.pdf" target="_blank">نمودار اجزای ربات انسان‌نما – Texas Instruments</a> • <a href="https://whyhumanoid.com/components/" target="_blank">کالبدشناسی ربات و عملگرها</a></div>
+</div>
  <div class="footer"><span>آقای توحیدی</span><span>سخت‌افزار</span></div>
 </section>
 
