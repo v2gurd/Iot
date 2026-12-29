@@ -1,17 +1,40 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>از جنگل تا شهر</title>
-<style>
-html,body{margin:0;height:100%;overflow:hidden;background:#101a14;color:#eef5e8;font:14px Vazirmatn,Tahoma,sans-serif}
-canvas{touch-action:none;display:block}
-#hud{position:fixed;top:8px;right:8px;left:8px;background:#14231acc;border-radius:12px;padding:8px}
-button{font:inherit;color:inherit;background:#2f6b3f;border:0;border-radius:8px;padding:6px 12px;margin-inline-end:6px}
-</style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101522" />
+  <title>آزمون اخلاق و فضیلت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-<div id="hud"><button id="season">🌸 بهار</button><button id="quality">کیفیت: بالا</button><span id="clock"></span><div id="note">در حال بارگذاری…</div></div>
-<script type="module" src="./src/main.js"></script>
-</body></html>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">ا</span><span>آزمون اخلاق و فضیلت<small>سامانه آزمون آنلاین</small></span></a>
+    <nav><button class="nav-btn active" data-view="student">شرکت در آزمون</button><button class="nav-btn" data-view="admin">پنل مدیریت</button></nav>
+  </header>
+  <main class="shell">
+    <section class="hero"><div><span class="eyebrow">آزمون آنلاین</span><h1>دانسته‌هایت را <em>بسنج.</em></h1><p>پاسخ‌هایت را با دقت ثبت کن و نتیجه را پس از تصحیح مشاهده کن.</p></div><div class="hero-shape" aria-hidden="true">✦</div></section>
+    <div id="notice" class="notice hidden" role="status"></div>
+    <section id="studentView" class="view">
+      <div id="examIntro" class="panel intro-panel"><div><h2>آماده‌ای شروع کنی؟</h2><p>نام و نام خانوادگی را وارد کن. پاسخ‌ها پس از ارسال برای مدیر آزمون ثبت می‌شوند.</p></div><label class="field">نام و نام خانوادگی<input id="studentName" maxlength="100" placeholder="مثلاً: علی رضایی" autocomplete="name"></label><button id="startExam" class="primary">شروع آزمون <span>←</span></button></div>
+      <form id="examForm" class="hidden"><div class="exam-head"><div><span class="eyebrow">پاسخ‌نامه</span><h2 id="examStudentLabel"></h2></div><span id="progressText" class="progress-pill">۰ از ۱۷ پاسخ داده شده</span></div><div id="questionsList" class="question-list"></div><div class="submit-bar"><p>قبل از ارسال، پاسخ‌ها را یک بار مرور کن.</p><button class="primary" type="submit">ثبت نهایی پاسخ‌ها</button></div></form>
+      <section id="resultPanel" class="panel hidden"></section>
+    </section>
+    <section id="adminView" class="view hidden">
+      <div id="adminLogin" class="panel login-panel"><div><span class="eyebrow">دسترسی محدود</span><h2>ورود مدیر</h2><p>با ایمیل و رمز عبور حساب مدیر Supabase وارد شو.</p></div><form id="loginForm"><label class="field">ایمیل<input id="adminEmail" type="email" required autocomplete="username" placeholder="admin@example.com"></label><label class="field">رمز عبور<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور"></label><button class="primary" type="submit">ورود به پنل</button></form></div>
+      <div id="adminDashboard" class="hidden"><div class="admin-head"><div><span class="eyebrow">مدیریت آزمون</span><h2>پنل ادمین</h2><p id="adminIdentity"></p></div><button id="logoutAdmin" class="secondary">خروج</button></div>
+        <div class="stats-grid"><div class="stat"><span>کل شرکت‌کنندگان</span><strong id="statTotal">۰</strong></div><div class="stat"><span>تصحیح‌شده</span><strong id="statGraded">۰</strong></div><div class="stat"><span>در انتظار تصحیح</span><strong id="statPending">۰</strong></div></div>
+        <div class="tabs"><button class="tab active" data-admin-tab="attempts">پاسخ‌ها و نمرات</button><button class="tab" data-admin-tab="questions">مدیریت سؤالات و پاسخ‌نامه</button></div>
+        <div id="attemptsTab"><div class="section-title"><h3>شرکت‌کنندگان</h3><button id="refreshAttempts" class="secondary small">بروزرسانی</button></div><div id="attemptsList" class="attempts-list"></div><div id="gradingPanel" class="panel hidden"></div></div>
+        <div id="questionsTab" class="hidden"><div class="section-title"><h3>سؤالات آزمون</h3><button id="addQuestion" class="primary small">افزودن سؤال</button></div><div id="adminQuestions" class="question-admin-list"></div></div>
+      </div>
+    </section>
+    <footer>آزمون اخلاق و فضیلت <span>•</span> سامانه ثبت و ارزیابی پاسخ‌ها</footer>
+  </main>
+</body>
+</html>
