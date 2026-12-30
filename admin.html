@@ -1,40 +1,80 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#101522" />
-  <title>مدیریت آزمون | پنل مدیر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
-  <script defer src="app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مدیریت آزمون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1220;color:#eef2ff;font-family:Vazirmatn,sans-serif;padding:22px}
+main{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:25px;margin:0}h2{font-size:19px;margin:0 0 12px}p{color:#aab5ca}
+button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:#25c9b2;color:#07141a;font-weight:700}
+button.secondary{background:#263449;color:#e8eefc}button:disabled{opacity:.5;cursor:wait}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}.tabs button{background:#1b2638;color:#dce6f7}.tabs button.active{background:#25c9b2;color:#07141a}
+.panel,.item{background:#151f30;border:1px solid #29374b;border-radius:15px;padding:17px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#1b293c;border-radius:12px;padding:14px}.stat b{display:block;font-size:23px}
+.list{display:grid;gap:9px}.attempt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;width:100%;background:#1b293c;color:#fff}
+small{display:block;color:#aab5ca;font-weight:400}.status{color:#f5ca75}.done{color:#5ce0bd}
+label{display:block;color:#b9c5d9;font-size:13px;margin:10px 0}input,textarea,select{display:block;width:100%;margin-top:5px;border:1px solid #35445a;background:#0e1726;color:#fff;border-radius:9px;padding:10px;font:inherit}textarea{min-height:90px;resize:vertical}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center}.answer{background:#101a29;border-radius:9px;padding:12px;margin:9px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.hidden{display:none!important}.msg{padding:12px;border-radius:10px;background:#24374a;margin:12px 0}.error{background:#512b36}
+@media(max-width:650px){body{padding:13px}.grid{grid-template-columns:1fr}.attempt{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
-<body class="admin-only">
-  <header class="topbar">
-    <a class="brand" href="./"><span class="brand-mark">ا</span><span>آزمون اخلاق و فضیلت<small>سامانه آزمون آنلاین</small></span></a>
-    
-  </header>
-  <main class="shell">
-    <section class="hero"><div><span class="eyebrow">آزمون آنلاین</span><h1>دانسته‌هایت را <em>بسنج.</em></h1><p>پاسخ‌هایت را با دقت ثبت کن و نتیجه را پس از تصحیح مشاهده کن.</p></div><div class="hero-shape" aria-hidden="true">✦</div></section>
-    <div id="notice" class="notice hidden" role="status"></div>
-    <section id="studentView" class="view">
-      <div id="examIntro" class="panel intro-panel"><div><h2>آماده‌ای شروع کنی؟</h2><p>نام و نام خانوادگی را وارد کن. پاسخ‌ها پس از ارسال برای مدیر آزمون ثبت می‌شوند.</p></div><label class="field">نام و نام خانوادگی<input id="studentName" maxlength="100" placeholder="مثلاً: علی رضایی" autocomplete="name"></label><button id="startExam" class="primary">شروع آزمون <span>←</span></button></div>
-      <form id="examForm" class="hidden"><div class="exam-head"><div><span class="eyebrow">پاسخ‌نامه</span><h2 id="examStudentLabel"></h2></div><span id="progressText" class="progress-pill">۰ از ۱۷ پاسخ داده شده</span></div><div id="questionsList" class="question-list"></div><div class="submit-bar"><p>قبل از ارسال، پاسخ‌ها را یک بار مرور کن.</p><button class="primary" type="submit">ثبت نهایی پاسخ‌ها</button></div></form>
-      <section id="resultPanel" class="panel hidden"></section>
-    </section>
-    <section id="adminView" class="view hidden">
-      <div id="adminLogin" class="panel login-panel"><div><span class="eyebrow">دسترسی محدود</span><h2>ورود مدیر</h2><p>با ایمیل و رمز عبور حساب مدیر Supabase وارد شو.</p></div><form id="loginForm"><label class="field">ایمیل<input id="adminEmail" type="email" required autocomplete="username" placeholder="admin@example.com"></label><label class="field">رمز عبور<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="رمز عبور"></label><button class="primary" type="submit">ورود به پنل</button></form></div>
-      <div id="adminDashboard" class="hidden"><div class="admin-head"><div><span class="eyebrow">مدیریت آزمون</span><h2>پنل ادمین</h2><p id="adminIdentity"></p></div><button id="logoutAdmin" class="secondary">خروج</button></div>
-        <div class="stats-grid"><div class="stat"><span>کل شرکت‌کنندگان</span><strong id="statTotal">۰</strong></div><div class="stat"><span>تصحیح‌شده</span><strong id="statGraded">۰</strong></div><div class="stat"><span>در انتظار تصحیح</span><strong id="statPending">۰</strong></div></div>
-        <div class="tabs"><button class="tab active" data-admin-tab="attempts">پاسخ‌ها و نمرات</button><button class="tab" data-admin-tab="questions">مدیریت سؤالات و پاسخ‌نامه</button></div>
-        <div id="attemptsTab"><div class="section-title"><h3>شرکت‌کنندگان</h3><button id="refreshAttempts" class="secondary small">بروزرسانی</button></div><div id="attemptsList" class="attempts-list"></div><div id="gradingPanel" class="panel hidden"></div></div>
-        <div id="questionsTab" class="hidden"><div class="section-title"><h3>سؤالات آزمون</h3><button id="addQuestion" class="primary small">افزودن سؤال</button></div><div id="adminQuestions" class="question-admin-list"></div></div>
-      </div>
-    </section>
-    <footer>آزمون اخلاق و فضیلت <span>•</span> سامانه ثبت و ارزیابی پاسخ‌ها</footer>
-  </main>
-</body>
-</html>
+<body>
+<main>
+<header class="top"><div><h1>پنل مدیریت آزمون اخلاق و فضیلت</h1><p>مدیریت پاسخ‌ها، نمرات و سؤالات</p></div><button class="secondary" id="refresh">بروزرسانی</button></header>
+<div id="msg" class="msg hidden"></div>
+<section class="grid">
+<div class="stat">کل شرکت‌کنندگان<b id="total">۰</b></div>
+<div class="stat">تصحیح‌شده<b id="graded">۰</b></div>
+<div class="stat">در انتظار تصحیح<b id="pending">۰</b></div>
+</section>
+<nav class="tabs"><button class="active" data-tab="attempts">پاسخ‌ها و نمرات</button><button data-tab="questions">مدیریت سؤالات</button></nav>
+<section id="attemptsTab"><h2>شرکت‌کنندگان</h2><div id="attempts" class="list"></div><div id="gradePanel" class="panel hidden"></div></section>
+<section id="questionsTab" class="hidden"><div class="top"><h2>سؤالات و پاسخ‌نامه</h2><button id="add">افزودن سؤال</button></div><div id="questions"></div></section>
+</main>
+<script>
+const URL='https://yhjwttinwgsekgbmdijw.supabase.co';
+const KEY='sb_publishable_KbGaMcx2t7kndWIx27giag_LYsKjtVc';
+const db=window.supabase.createClient(URL,KEY);
+const $=s=>document.querySelector(s), fa=n=>new Intl.NumberFormat('fa-IR').format(Number(n||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let attempts=[],questions=[],active=null;
+function msg(t,err=false){$('#msg').textContent=t;$('#msg').classList.remove('hidden','error');if(err)$('#msg').classList.add('error')}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));$('#attemptsTab').classList.toggle('hidden',b.dataset.tab!=='attempts');$('#questionsTab').classList.toggle('hidden',b.dataset.tab!=='questions')});
+async function load(){
+ const [a,q]=await Promise.all([
+  db.from('exam_attempts').select('*').order('submitted_at',{ascending:false}),
+  db.from('exam_questions').select('*').order('sort_order')
+ ]);
+ if(a.error)throw a.error;if(q.error)throw q.error;attempts=a.data||[];questions=q.data||[];
+ $('#total').textContent=fa(attempts.length);$('#graded').textContent=fa(attempts.filter(x=>x.graded).length);$('#pending').textContent=fa(attempts.filter(x=>!x.graded).length);
+ $('#attempts').innerHTML=attempts.length?attempts.map(x=>`<button class="attempt" data-id="${x.id}"><span><b>${esc(x.student_name)}</b><small>${new Date(x.submitted_at).toLocaleString('fa-IR')}</small></span><span class="${x.graded?'done':'status'}">${x.graded?'نمره '+fa(x.score)+' از '+fa(x.max_score):'در انتظار تصحیح'}</span></button>`).join(''):'<div class="panel">هنوز آزمونی ثبت نشده است.</div>';
+ $('#attempts').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>grade(b.dataset.id));
+ renderQuestions();
+}
+async function grade(id){
+ active=attempts.find(x=>x.id===id);if(!active)return;
+ const [a,q]=await Promise.all([db.from('exam_answers').select('*').eq('attempt_id',id),db.from('exam_questions').select('id,question,answer_key,points,sort_order').order('sort_order')]);
+ if(a.error||q.error)return msg((a.error||q.error).message,true);
+ const qm=new Map((q.data||[]).map(x=>[x.id,x]));
+ $('#gradePanel').classList.remove('hidden');
+ $('#gradePanel').innerHTML=`<div class="top"><h2>تصحیح: ${esc(active.student_name)}</h2><button class="secondary" id="close">بستن</button></div>`+(a.data||[]).sort((x,y)=>(qm.get(x.question_id)?.sort_order||0)-(qm.get(y.question_id)?.sort_order||0)).map((x,i)=>{const z=qm.get(x.question_id)||{};return `<article class="item" data-answer="${x.id}"><b>سؤال ${fa(i+1)}: ${esc(z.question||'سؤال حذف‌شده')}</b><div class="answer"><b>پاسخ دانشجو:</b><br>${esc(x.answer||'بدون پاسخ')}</div><div class="answer"><b>پاسخ‌نامه:</b><br>${esc(z.answer_key||'ثبت نشده')}</div><label>نمره (حداکثر ${fa(z.points)})<input class="points" type="number" min="0" max="${Number(z.points)||0}" step=".25" value="${Number(x.awarded_points)||0}"></label><label>بازخورد<input class="feedback" value="${esc(x.feedback||'')}"></label></article>`}).join('')+`<button id="saveGrade">ذخیره نمرات و نهایی‌کردن کارنامه</button>`;
+ $('#close').onclick=()=>$('#gradePanel').classList.add('hidden');
+ $('#saveGrade').onclick=async()=>{const btn=$('#saveGrade');btn.disabled=true;try{for(const el of $('#gradePanel').querySelectorAll('[data-answer]')){const p=Number(el.querySelector('.points').value)||0,m=Number(el.querySelector('.points').max)||0;if(p<0||p>m)throw Error('نمره از سقف سؤال بیشتر است.');const {error}=await db.from('exam_answers').update({awarded_points:p,feedback:el.querySelector('.feedback').value}).eq('id',el.dataset.answer);if(error)throw error;}const {error}=await db.rpc('exam_finalize_grade',{p_attempt_id:active.id});if(error)throw error;msg('نمره نهایی ثبت شد.');$('#gradePanel').classList.add('hidden');await load()}catch(e){msg(e.message,true)}finally{btn.disabled=false}};
+ $('#gradePanel').scrollIntoView({behavior:'smooth'});
+}
+function renderQuestions(){
+ $('#questions').innerHTML=questions.map(q=>`<article class="item" data-q="${q.id}"><label>متن سؤال<textarea class="question">${esc(q.question)}</textarea></label><label>پاسخ صحیح / معیار تصحیح<textarea class="key">${esc(q.answer_key||'')}</textarea></label><div class="grid"><label>نمره<input class="points" type="number" min="0" step=".25" value="${q.points}"></label><label>ترتیب<input class="order" type="number" min="1" value="${q.sort_order}"></label><label>وضعیت<select class="active"><option value="true" ${q.active?'selected':''}>فعال</option><option value="false" ${!q.active?'selected':''}>غیرفعال</option></select></label></div><div class="actions"><button class="save">ذخیره سؤال</button><button class="secondary delete">حذف</button></div></article>`).join('');
+ $('#questions').querySelectorAll('.save').forEach(b=>b.onclick=async()=>{const c=b.closest('[data-q]');const payload={question:c.querySelector('.question').value.trim(),answer_key:c.querySelector('.key').value.trim(),points:Number(c.querySelector('.points').value),sort_order:Number(c.querySelector('.order').value),active:c.querySelector('.active').value==='true'};const {error}=await db.from('exam_questions').update(payload).eq('id',c.dataset.q);if(error)msg(error.message,true);else{msg('سؤال ذخیره شد.');await load()}});
+ $('#questions').querySelectorAll('.delete').forEach(b=>b.onclick=async()=>{if(!confirm('این سؤال حذف شود؟'))return;const c=b.closest('[data-q]');const {error}=await db.from('exam_questions').delete().eq('id',c.dataset.q);if(error)msg(error.message,true);else{msg('سؤال حذف شد.');await load()}});
+}
+$('#add').onclick=async()=>{const {error}=await db.from('exam_questions').insert({question:'سؤال جدید',answer_key:'',points:1,sort_order:questions.length+1,active:false});if(error)msg(error.message,true);else{msg('سؤال اضافه شد.');await load()}};
+$('#refresh').onclick=()=>load().catch(e=>msg(e.message,true));
+load().catch(e=>msg('خطا در دریافت اطلاعات: '+e.message,true));
+</script>
+</body></html>
