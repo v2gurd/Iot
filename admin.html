@@ -6,7 +6,7 @@
 <title>پنل مدیریت آزمون</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2.57.0/dist/umd/supabase.js'"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c1220;color:#eef2ff;font-family:Vazirmatn,sans-serif;padding:22px}
 main{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
@@ -34,7 +34,7 @@ label{display:block;color:#b9c5d9;font-size:13px;margin:10px 0}input,textarea,se
 <div class="stat">در انتظار تصحیح<b id="pending">۰</b></div>
 </section>
 <nav class="tabs"><button class="active" data-tab="attempts">پاسخ‌ها و نمرات</button><button data-tab="questions">مدیریت سؤالات</button></nav>
-<section id="attemptsTab"><h2>شرکت‌کنندگان</h2><div id="attempts" class="list"></div><div id="gradePanel" class="panel hidden"></div></section>
+<section id="attemptsTab"><h2>شرکت‌کنندگان</h2><div id="attempts" class="list"><div class="panel">در حال اتصال به پایگاه داده و دریافت آزمون‌ها…</div></div><div id="gradePanel" class="panel hidden"></div></section>
 <section id="questionsTab" class="hidden"><div class="top"><h2>سؤالات و پاسخ‌نامه</h2><button id="add">افزودن سؤال</button></div><div id="questions"></div></section>
 </main>
 <script>
@@ -75,6 +75,6 @@ function renderQuestions(){
 }
 $('#add').onclick=async()=>{const {error}=await db.from('exam_questions').insert({question:'سؤال جدید',answer_key:'',points:1,sort_order:questions.length+1,active:false});if(error)msg(error.message,true);else{msg('سؤال اضافه شد.');await load()}};
 $('#refresh').onclick=()=>load().catch(e=>msg(e.message,true));
-load().catch(e=>msg('خطا در دریافت اطلاعات: '+e.message,true));
+load().catch(e=>{msg('خطا در دریافت اطلاعات: '+(e?.message||String(e)),true);$('#attempts').innerHTML='<div class="panel">دریافت اطلاعات ناموفق بود. پیام خطای بالا را بررسی کنید.</div>'});
 </script>
 </body></html>
